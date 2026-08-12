@@ -1,9 +1,6 @@
 # Ristoquia — Software Requirements Specification (SRS)
 ### Deliverable 1: Project Definition and Software Requirements Specification
-### Basado en ISO/IEC/IEEE 29148:2011
-
-> Este documento está listo para copiarse a la GitHub Wiki del proyecto (`Eder-Ceballos/P1`).
-> Los campos marcados con `[EQUIPO: ...]` requieren una decisión o dato que el equipo debe confirmar (integrantes, tecnologías finales, video, etc.).
+### Based on ISO/IEC/IEEE 29148:2011
 
 ---
 
@@ -11,150 +8,149 @@
 
 ### 1.1. Product perspective
 
-Ristoquia es un producto de software independiente (*standalone*) para la gestión financiera personal. No es un componente de un sistema empresarial mayor; es el sistema completo.
+Ristoquia is an independent software product (*standalone*) for personal financial management. It is not a component of a larger enterprise system; it is the complete system.
 
-El producto se construye con **Django**, expuesto como un **servicio web (API REST)**. Esta decisión arquitectónica es intencional: el backend desacopla la lógica de negocio de la capa de presentación para que, en una primera fase, sea consumido por un cliente **web**, y en fases posteriores por una **aplicación móvil** sin necesidad de reescribir la lógica del servidor.
+The product is built with **Django**, exposed as a **web service (REST API)**. This architectural decision is intentional: the backend decouples business logic from the presentation layer so that, in a first phase, it can be consumed by a **web** client, and in later phases by a **mobile application** without needing to rewrite server logic.
 
-- **a) System interfaces:** Ristoquia no depende de ningún sistema empresarial externo para operar. Es el sistema principal.
-- **b) User interfaces:** Interfaz web (navegador) responsive en la primera versión; cliente móvil nativo/híbrido en versiones futuras, ambos consumiendo la misma API REST.
-- **c) Hardware interfaces:** No requiere hardware especializado. El cliente requiere un dispositivo (computador o smartphone) con navegador web o sistema operativo móvil compatible.
-- **d) Software interfaces:** Backend en Django (Django REST Framework para exponer la API); base de datos relacional **MySQL** como motor de persistencia vía el ORM de Django; servicios externos de lectura de correo (API IMAP / Gmail API) para la captura automática de transacciones (HU-01).
-- **e) Communications interfaces:** Comunicación cliente-servidor vía HTTPS/REST (JSON); acceso a bandeja de correo del usuario mediante protocolo IMAP o API del proveedor de correo para la lectura de notificaciones bancarias.
-- **f) Memory:** Sin restricciones especiales; se rige por los límites estándar del servidor/infraestructura donde se despliegue.
-- **g) Operations:** El servicio debe operar de forma continua (24/7), ya que la captura automática de transacciones (HU-01) depende de la lectura oportuna de mensajes entrantes.
-- **h) Site adaptation requirements:** Ninguno; se despliega como SaaS en la nube, sin instalación específica por sitio del cliente.
+- **a) System interfaces:** Ristoquia does not depend on any external enterprise system to operate. It is the main system.
+- **b) User interfaces:** Responsive web interface (browser) in the first version; native/hybrid mobile client in future versions, both consuming the same REST API.
+- **c) Hardware interfaces:** Does not require specialized hardware. The client requires a device (computer or smartphone) with a web browser or compatible mobile operating system.
+- **d) Software interfaces:** Django backend (Django REST Framework to expose the API); relational database **MySQL** as the persistence engine via Django's ORM; external email reading services (IMAP API / Gmail API) for automatic transaction capture (HU-01).
+- **e) Communications interfaces:** Client-server communication via HTTPS/REST (JSON); mailbox access via IMAP protocol or email provider API for reading banking notifications.
+- **f) Memory:** No special restrictions; governed by the standard limits of the server/infrastructure where it is deployed.
+- **g) Operations:** The service must operate continuously (24/7), as automatic transaction capture (HU-01) depends on timely reading of incoming messages.
+- **h) Site adaptation requirements:** None; deployed as SaaS in the cloud, without site-specific installation for the client.
 
 ### 1.2. Product functions
 
-Ristoquia permite a una persona centralizar y automatizar el control de sus finanzas personales:
+Ristoquia allows a person to centralize and automate control of their personal finances:
 
-- Captura automática de transacciones desde SMS/correos bancarios.
-- Registro manual de gastos.
-- Categorización automática y manual de movimientos.
-- Gestión de múltiples cuentas (débito, crédito, efectivo) y sus saldos.
-- Definición de presupuestos por categoría con alertas al superar el límite.
-- Registro de suscripciones recurrentes con recordatorio previo al cobro.
-- Visualización gráfica de ingresos vs. gastos (dashboard).
-- Definición y seguimiento de metas de ahorro.
-- Generación de feedback financiero mensual automatizado.
-- Autenticación de usuario y pantalla principal (home) de consulta de gastos.
+- Automatic capture of transactions from SMS/banking emails.
+- Manual expense logging.
+- Automatic and manual categorization of transactions.
+- Management of multiple accounts (debit, credit, cash) and their balances.
+- Definition of budgets per category with alerts when limit is exceeded.
+- Registration of recurring subscriptions with reminder before charge.
+- Graphical visualization of income vs. expenses (dashboard).
+- Definition and tracking of savings goals.
+- Generation of automated monthly financial feedback.
+- User authentication and home screen for expense consultation.
 
 ### 1.3. User characteristics
 
-- Personas naturales interesadas en organizar sus finanzas personales, sin necesidad de conocimientos contables o financieros previos.
-- Usuarios con alfabetización digital básica: manejo habitual de aplicaciones web/móviles y correo electrónico.
-- Hispanohablantes (interfaz y notificaciones en español).
-- No se asume experiencia técnica; el usuario no debe interpretar datos crudos (SMS/correos), el sistema lo hace por él.
+- Natural persons interested in organizing their personal finances, without requiring prior accounting or financial knowledge.
+- Users with basic digital literacy: regular use of web/mobile applications and email.
+- Spanish speakers (interface and notifications in Spanish).
+- No technical experience assumed; users should not interpret raw data (SMS/emails), the system does it for them.
 
 ### 1.4. Limitations
 
-- **a) Regulatory policies:** El sistema maneja datos financieros personales, por lo que debe cumplir con la Ley 1581 de 2012 (Habeas Data, Colombia) sobre protección de datos personales.
-- **b) Hardware limitations:** Ninguna específica más allá de un dispositivo con navegador o sistema operativo móvil estándar.
-- **c) Interfaces to other applications:** La captura automática depende de permisos y disponibilidad de la API del proveedor de correo/SMS del usuario; estas integraciones están sujetas a las políticas de terceros.
-- **d) Parallel operation:** No aplica; no reemplaza un sistema legado.
-- **e) Audit functions:** El sistema debe registrar (log) cada transacción generada automáticamente, indicando el origen (SMS/correo) para trazabilidad.
-- **f) Control functions:** Validación de fondos antes de aplicar un gasto (HU-04); recálculo de porcentaje de presupuesto consumido (HU-03).
-- **g) Signal handshake protocols:** No aplica.
-- **h) Quality requirements:** La captura automática por expresiones regulares debe minimizar falsos positivos/negativos al interpretar mensajes bancarios.
-- **i) Criticality of the application:** Media — no es un sistema de misión crítica, pero maneja datos financieros y personales sensibles.
-- **j) Safety and security considerations:** El sistema no debe almacenar contraseñas ni PIN bancarios; los datos en tránsito y en reposo deben protegerse (HTTPS, cifrado de credenciales de acceso al correo).
-- **k) Physical/mental considerations:** No aplica.
+- **a) Regulatory policies:** The system handles personal financial data, so it must comply with Law 1581 of 2012 (Habeas Data, Colombia) on personal data protection.
+- **b) Hardware limitations:** None beyond a device with a browser or standard mobile operating system.
+- **c) Interfaces to other applications:** Automatic capture depends on permissions and availability of the email/SMS provider's API; these integrations are subject to third-party policies.
+- **d) Parallel operation:** Not applicable; does not replace a legacy system.
+- **e) Audit functions:** The system must log each automatically generated transaction, indicating the source (SMS/email) for traceability.
+- **f) Control functions:** Validation of funds before applying an expense (HU-04); recalculation of budget consumption percentage (HU-03).
+- **g) Signal handshake protocols:** Not applicable.
+- **h) Quality requirements:** Automatic capture by regular expressions must minimize false positives/negatives when interpreting banking messages.
+- **i) Criticality of the application:** Medium — not a mission-critical system, but handles sensitive financial and personal data.
+- **j) Safety and security considerations:** The system must not store banking passwords or PINs; data in transit and at rest must be protected (HTTPS, encryption of email access credentials).
+- **k) Physical/mental considerations:** Not applicable.
 
 ---
 
 ## 2. References
 
-- Historias de usuario del backlog del proyecto: https://github.com/Eder-Ceballos/P1/issues (HU-01 a HU-10)
+- Project backlog user stories: https://github.com/Eder-Ceballos/P1/issues (HU-01 to HU-10)
 - ISO/IEC/IEEE 29148:2011 — Requirements specification template.
 - Mazo & Jaramillo, *Towards a new template for the specification of requirements in semi-structured natural language*.
-- **Problema a resolver:** las personas no tienen visibilidad centralizada de sus movimientos financieros porque estos están dispersos entre distintas cuentas y canales (SMS, correos bancarios, efectivo), lo que dificulta controlar gastos, cumplir presupuestos y alcanzar metas de ahorro.
+- **Problem to solve:** people do not have centralized visibility of their financial transactions because they are dispersed across different accounts and channels (SMS, banking emails, cash), making it difficult to control expenses, meet budgets, and achieve savings goals.
 
 ---
 
 ## 3. Specific requirements
 
-Identificación: **FR** (funcionales), **UR** (usabilidad), **DBR** (base de datos lógica), **CR** (restricciones).
+Identification: **FR** (functional), **UR** (usability), **DBR** (logical database), **CR** (constraints).
 
 ### 3.1. Functions
 
-**Origen: HU-01 — Captura automática de transacciones**
-- **FR01.** El sistema deberá (*shall*) utilizar expresiones regulares para procesar el contenido de los SMS entrantes con el fin de extraer datos de transacciones bancarias.
-- **FR02.** El sistema deberá utilizar expresiones regulares para procesar el contenido de los correos bancarios entrantes con el fin de extraer datos de transacciones.
-- **FR03.** El sistema deberá generar y guardar automáticamente un registro de transacción cuando se valide una coincidencia en un SMS o correo.
-- **FR04.** El sistema deberá actualizar el saldo de la cuenta vinculada inmediatamente después de registrar una transacción capturada automáticamente.
+**Origin: HU-01 — Automatic transaction capture**
+- **FR01.** The system shall use regular expressions to process incoming SMS content in order to extract banking transaction data.
+- **FR02.** The system shall use regular expressions to process incoming banking emails in order to extract transaction data.
+- **FR03.** The system shall automatically generate and save a transaction record when a match is validated in an SMS or email.
+- **FR04.** The system shall update the balance of the linked account immediately after recording an automatically captured transaction.
 
-**Origen: HU-02 — Categorización de movimientos**
-- **FR05.** El sistema deberá permitir asignar automáticamente una categoría a una transacción con base en reglas predefinidas.
-- **FR06.** El sistema deberá permitir al usuario asignar o reasignar manualmente la categoría de una transacción.
-- **FR07.** El sistema deberá permitir al usuario consultar el gasto total acumulado filtrado por categoría.
-- **FR08.** El sistema deberá permitir al usuario consultar el gasto total acumulado filtrado por un rango de fechas de inicio y fin.
+**Origin: HU-02 — Transaction categorization**
+- **FR05.** The system shall allow automatic assignment of a category to a transaction based on predefined rules.
+- **FR06.** The system shall allow the user to manually assign or reassign the category of a transaction.
+- **FR07.** The system shall allow the user to consult total accumulated expenses filtered by category.
+- **FR08.** The system shall allow the user to consult total accumulated expenses filtered by a date range (start and end date).
 
-**Origen: HU-03 — Configuración y alertas de presupuesto**
-- **FR09.** El sistema deberá permitir al usuario crear un presupuesto definiendo un monto límite para una categoría específica.
-- **FR10.** El sistema deberá recalcular el porcentaje consumido de un presupuesto cada vez que se registre una nueva transacción en la categoría asociada.
-- **FR11.** El sistema deberá enviar una notificación al usuario en el momento en que el consumo de un presupuesto alcance o supere el 100% del límite establecido.
+**Origin: HU-03 — Budget configuration and alerts**
+- **FR09.** The system shall allow the user to create a budget by defining a limit amount for a specific category.
+- **FR10.** The system shall recalculate the percentage of budget consumed each time a new transaction is recorded in the associated category.
+- **FR11.** The system shall send a notification to the user at the moment budget consumption reaches or exceeds 100% of the established limit.
 
-**Origen: HU-04 — Gestión de cuentas bancarias y saldos**
-- **FR12.** El sistema deberá permitir al usuario registrar múltiples cuentas indicando nombre, tipo y saldo actual.
-- **FR13.** El sistema deberá validar la disponibilidad de fondos en una cuenta antes de aplicar una transacción de gasto.
+**Origin: HU-04 — Management of bank accounts and balances**
+- **FR12.** The system shall allow the user to register multiple accounts by indicating name, type, and current balance.
+- **FR13.** The system shall validate fund availability in an account before applying an expense transaction.
 
-**Origen: HU-05 — Recordatorio anticipado de suscripciones**
-- **FR14.** El sistema deberá permitir al usuario registrar una suscripción indicando nombre del servicio, monto y día de cobro mensual.
-- **FR15.** El sistema deberá calcular automáticamente los días restantes hasta el próximo cobro de una suscripción.
-- **FR16.** El sistema deberá enviar una notificación N días antes de la fecha de cobro programada de una suscripción.
+**Origin: HU-05 — Advance subscription reminder**
+- **FR14.** The system shall allow the user to register a subscription by indicating service name, amount, and monthly charge date.
+- **FR15.** The system shall automatically calculate days remaining until the next subscription charge date.
+- **FR16.** The system shall send a notification N days before the scheduled charge date of a subscription.
 
-**Origen: HU-06 — Visualización gráfica de estadísticas**
-- **FR17.** El sistema deberá mostrar un dashboard con gráficos que agrupen los gastos por categoría.
-- **FR18.** El sistema deberá actualizar los gráficos del dashboard dinámicamente según el periodo de tiempo seleccionado por el usuario.
-- **FR19.** El sistema deberá mostrar indicadores comparativos de ingresos frente a gastos para el periodo seleccionado.
+**Origin: HU-06 — Graphical statistics visualization**
+- **FR17.** The system shall display a dashboard with charts grouping expenses by category.
+- **FR18.** The system shall dynamically update dashboard charts according to the time period selected by the user.
+- **FR19.** The system shall display comparative indicators of income versus expenses for the selected period.
 
-**Origen: HU-07 — Seguimiento de metas financieras**
-- **FR20.** El sistema deberá permitir al usuario definir una meta de ahorro con un monto objetivo.
-- **FR21.** El sistema deberá calcular y mostrar gráficamente el porcentaje de avance hacia la meta de ahorro con base en el ahorro actual.
+**Origin: HU-07 — Tracking of financial goals**
+- **FR20.** The system shall allow the user to define a savings goal with a target amount.
+- **FR21.** The system shall calculate and graphically display progress percentage toward the savings goal based on current savings.
 
-**Origen: HU-08 — Feedback financiero mensual**
-- **FR22.** El sistema deberá consolidar todas las transacciones y presupuestos del periodo al cierre de cada mes.
-- **FR23.** El sistema deberá generar un informe automático mensual indicando si se cumplieron los presupuestos y sugiriendo recomendaciones con base en el consumo.
+**Origin: HU-08 — Monthly financial feedback**
+- **FR22.** The system shall consolidate all transactions and budgets of the period at the end of each month.
+- **FR23.** The system shall generate an automatic monthly report indicating whether budgets were met and suggesting recommendations based on consumption.
 
-**Origen: HU-09 — Registro de gastos manualmente**
-- **FR24.** El sistema deberá permitir al usuario crear manualmente un registro de gasto.
-- **FR25.** El sistema deberá permitir al usuario asignar la cuenta asociada a un gasto creado manualmente.
+**Origin: HU-09 — Manual expense logging**
+- **FR24.** The system shall allow the user to manually create an expense record.
+- **FR25.** The system shall allow the user to assign the account associated with a manually created expense.
 
-**Origen: HU-10 — Interfaz gráfica mínima**
-- **FR26.** El sistema deberá permitir a un usuario registrado autenticarse mediante credenciales (inicio de sesión).
-- **FR27.** El sistema deberá mostrar una pantalla principal (home) con los gastos del usuario.
-- **FR28.** El sistema deberá permitir al usuario crear una transacción desde la pantalla principal.
+**Origin: HU-10 — Minimal graphical interface**
+- **FR26.** The system shall allow a registered user to authenticate using credentials (login).
+- **FR27.** The system shall display a home screen with the user's expenses.
+- **FR28.** The system shall allow the user to create a transaction from the home screen.
 
-*(Total: 28 requisitos funcionales — supera el mínimo de 20 solicitado.)*
+*(Total: 28 functional requirements — exceeds the minimum of 20 requested.)*
 
 ### 3.2. Usability requirements
 
-- **UR01.** Un usuario nuevo deberá poder completar el registro manual de un gasto en un máximo de 3 pasos.
-- **UR02.** El usuario deberá poder consultar el saldo actual de todas sus cuentas en una sola pantalla, sin navegación adicional.
-- **UR03.** Al menos el 90% de los usuarios evaluados en pruebas de usabilidad deberán poder crear un presupuesto sin asistencia externa.
-- **UR04.** El sistema deberá presentar los mensajes de error en español, con lenguaje comprensible sin conocimientos técnicos.
-- **UR05.** El dashboard deberá renderizar los gráficos de categorías en un máximo de 2 segundos bajo condiciones normales de red.
-- **UR06.** Un usuario nuevo deberá poder completar el proceso de registro de cuenta en un promedio máximo de 2 minutos.
+- **UR01.** A new user shall be able to complete manual logging of an expense in a maximum of 3 steps.
+- **UR02.** The user shall be able to consult the current balance of all their accounts in a single screen, without additional navigation.
+- **UR03.** At least 90% of users evaluated in usability tests shall be able to create a budget without external assistance.
+- **UR04.** The system shall present error messages in Spanish, with understandable language requiring no technical knowledge.
+- **UR05.** The dashboard shall render category charts in a maximum of 2 seconds under normal network conditions.
+- **UR06.** A new user shall be able to complete the account registration process in an average maximum of 2 minutes.
 
-*(Total: 6 — supera el mínimo de 5 solicitado.)*
+*(Total: 6 — exceeds the minimum of 5 requested.)*
 
 ### 3.3. Logical database requirements
 
-- **DBR01.** El sistema deberá almacenar cada transacción con, al menos: monto, fecha, categoría, cuenta asociada y origen (manual o automático).
-- **DBR02.** El sistema deberá mantener una relación uno-a-muchos entre Usuario y Cuentas.
-- **DBR03.** El sistema deberá mantener una relación uno-a-muchos entre Cuenta y Transacciones.
-- **DBR04.** El sistema deberá garantizar integridad referencial de forma que ninguna Transacción pueda existir sin una Cuenta y una Categoría asociadas.
-- **DBR05.** El sistema deberá conservar el historial de transacciones por al menos 12 meses para permitir la generación de reportes mensuales e históricos.
-- **DBR06.** El sistema deberá almacenar cada suscripción con nombre del servicio, monto, día de cobro y cuenta asociada.
+- **DBR01.** The system shall store each transaction with, at minimum: amount, date, category, associated account, and origin (manual or automatic).
+- **DBR02.** The system shall maintain a one-to-many relationship between User and Accounts.
+- **DBR03.** The system shall maintain a one-to-many relationship between Account and Transactions.
+- **DBR04.** The system shall guarantee referential integrity such that no Transaction can exist without an associated Account and Category.
+- **DBR05.** The system shall preserve transaction history for at least 12 months to allow generation of monthly and historical reports.
+- **DBR06.** The system shall store each subscription with service name, amount, charge date, and associated account.
 
-*(Total: 6 — supera el mínimo de 5 solicitado.)*
+*(Total: 6 — exceeds the minimum of 5 requested.)*
 
 ### 3.4. Constraints
 
-- **CR01.** El sistema deberá implementarse utilizando Django como backend, exponiendo sus funcionalidades mediante una API REST consumible por un cliente web y, en fases posteriores, por una aplicación móvil.
-- **CR02.** El sistema deberá cumplir con la Ley 1581 de 2012 (Habeas Data, Colombia) para el tratamiento de datos financieros personales.
-- **CR03.** El sistema no deberá almacenar contraseñas ni PIN bancarios del usuario.
-- **CR04.** La lógica de negocio deberá mantenerse desacoplada de la capa de presentación (arquitectura API-first) para soportar múltiples clientes (web y móvil) sin duplicar reglas de negocio.
-- **CR05.** El sistema deberá utilizar MySQL como motor de base de datos relacional.
-- **CR06.** `[EQUIPO: confirmar proveedor de despliegue/hosting]`
-
+- **CR01.** The system shall be implemented using Django as backend, exposing its functionality through a REST API consumable by a web client and, in later phases, by a mobile application.
+- **CR02.** The system shall comply with Law 1581 of 2012 (Habeas Data, Colombia) for the treatment of personal financial data.
+- **CR03.** The system shall not store user banking passwords or PINs.
+- **CR04.** Business logic shall be kept decoupled from the presentation layer (API-first architecture) to support multiple clients (web and mobile) without duplicating business rules.
+- **CR05.** The system shall use MySQL as the relational database engine.
+- **CR06.** `[TEAM: confirm deployment/hosting provider]`
