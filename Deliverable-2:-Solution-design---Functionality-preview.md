@@ -8,7 +8,7 @@
 ## 1.3.Data Model
 <img width="2500" height="1000" alt="data_model_p1_white" src="https://github.com/user-attachments/assets/0896a93b-3d55-4a37-b2d1-6224cc1986cf" />
 
-#MOCKUPS
+# MOCKUPS
 
 <img width="1000" height="800" alt="wireframe_login" src="https://github.com/user-attachments/assets/881dc7a5-b259-49ac-a16c-77cbf673713a" />
 
