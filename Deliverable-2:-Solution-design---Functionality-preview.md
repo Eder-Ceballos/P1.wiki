@@ -16,7 +16,7 @@
 
 <img width="1000" height="800" alt="wireframe_registrar_transaccion" src="https://github.com/user-attachments/assets/7e952772-930d-424b-8aab-f050a29b1899" />
 
-<img width="203" height="150" alt="wireframe_presupuestos" src="https://github.com/user-attachments/assets/5bad6768-9f95-456b-8e57-65db542446cd" />
+<img width="1000" height="800" alt="wireframe_presupuestos" src="https://github.com/user-attachments/assets/5bad6768-9f95-456b-8e57-65db542446cd" />
 
 
 
