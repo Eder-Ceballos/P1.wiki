@@ -9,9 +9,13 @@
 <img width="2500" height="1000" alt="data_model_p1_white" src="https://github.com/user-attachments/assets/0896a93b-3d55-4a37-b2d1-6224cc1986cf" />
 
 #MOCKUPS
+
 <img width="243" height="150" alt="wireframe_login" src="https://github.com/user-attachments/assets/881dc7a5-b259-49ac-a16c-77cbf673713a" />
+
 <img width="196" height="150" alt="wireframe_dashboard" src="https://github.com/user-attachments/assets/d2036db8-c284-410a-8437-b90cd6fee70d" />
+
 <img width="188" height="150" alt="wireframe_registrar_transaccion" src="https://github.com/user-attachments/assets/7e952772-930d-424b-8aab-f050a29b1899" />
+
 <img width="203" height="150" alt="wireframe_presupuestos" src="https://github.com/user-attachments/assets/5bad6768-9f95-456b-8e57-65db542446cd" />
 
 
