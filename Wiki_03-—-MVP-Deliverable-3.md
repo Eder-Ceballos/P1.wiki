@@ -197,11 +197,11 @@ Allowed values: `tipo` of an account = Ahorros, Corriente, Billetera Digital, Ta
 ### Colour Palette
 | Role | Hex | Swatch |
 |------|-----|--------|
-| Primary | `#0066FF` | ![#0066FF](https://via.placeholder.com/15/0066FF/000000?text=+) |
-| Secondary | `#00C896` | ![#00C896](https://via.placeholder.com/15/00C896/000000?text=+) |
-| Accent | `#FFB800` | ![#FFB800](https://via.placeholder.com/15/FFB800/000000?text=+) |
-| Dark Neutral | `#1E1E2F` | ![#1E1E2F](https://via.placeholder.com/15/1E1E2F/000000?text=+) |
-| Light Background | `#F5F7FA` | ![#F5F7FA](https://via.placeholder.com/15/F5F7FA/000000?text=+) |
+| Primary | `#0066FF` | ![#0066FF](https://placehold.co/40x16/0066FF/0066FF.png) |
+| Secondary | `#00C896` | ![#00C896](https://placehold.co/40x16/00C896/00C896.png) |
+| Accent | `#FFB800` | ![#FFB800](https://placehold.co/40x16/FFB800/FFB800.png) |
+| Dark Neutral | `#1E1E2F` | ![#1E1E2F](https://placehold.co/40x16/1E1E2F/1E1E2F.png) |
+| Light Background | `#F5F7FA` | ![#F5F7FA](https://placehold.co/40x16/F5F7FA/F5F7FA.png) |
 
 ### Screenshots
 
