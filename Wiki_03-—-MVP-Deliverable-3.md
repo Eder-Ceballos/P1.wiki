@@ -519,11 +519,47 @@ Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno a
 - **Thomas Bedoya:** Will fix bugs appearing on login page.  
 - **Blockers:** New bugs on login page; DB inconsistencies.
 
+**Team answers – Week 1 (Continue / Start / Stop):**
+- **Nicolás Ortiz**
+  - *Continue:* Work collaboratively on the login functionality.
+  - *Start:* Document bugs as soon as they appear.
+  - *Stop:* Making changes without checking database consistency.
+- **Thomas Bedoya**
+  - *Continue:* Test the login session regularly.
+  - *Start:* Keep a list of known bugs and their priorities.
+  - *Stop:* Fixing bugs without identifying their root causes.
+- **Eder Ceballos**
+  - *Continue:* Communicate progress with the team.
+  - *Start:* Coordinate backend and frontend development.
+  - *Stop:* Leaving login errors without proper documentation.
+- **David Guerra**
+  - *Continue:* Focus on building the basic login functionality.
+  - *Start:* Review database structures early.
+  - *Stop:* Assuming the database contains consistent data.
+
 **Meeting 2 – 2026‑09‑09**  
 <img width="1085" height="632" alt="image" src="https://github.com/user-attachments/assets/dcd25976-05e8-42b6-816a-1af55af30bda" />
 - **Nicolás Ortiz:** Login page completed.  
 - **Thomas Bedoya:** Deciding AI implementation approach (chatbot vs feedback).  
 - **Blockers:** Understanding DB inconsistencies.
+
+**Team answers – Week 2 (Continue / Start / Stop):**
+- **Nicolás Ortiz**
+  - *Continue:* Maintain the completed login functionality.
+  - *Start:* Compare chatbot and AI feedback approaches.
+  - *Stop:* Delaying database issue investigation.
+- **Thomas Bedoya**
+  - *Continue:* Test the login page after changes.
+  - *Start:* Define clear criteria for selecting the AI approach.
+  - *Stop:* Making technical decisions without evaluating alternatives.
+- **Eder Ceballos**
+  - *Continue:* Collaborate on the AI implementation plan.
+  - *Start:* Research possible AI integration methods.
+  - *Stop:* Ignoring database problems while planning new features.
+- **David Guerra**
+  - *Continue:* Track progress and communicate blockers.
+  - *Start:* Document the advantages of AI feedback versus a chatbot.
+  - *Stop:* Postponing technical decisions without a clear deadline.
 
 **Meeting 3 – 2026‑09‑16**  
 <img width="1083" height="635" alt="image" src="https://github.com/user-attachments/assets/fd179a4c-1d3e-441a-8548-d19854f875ea" />
@@ -531,11 +567,47 @@ Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno a
 - **Thomas Bedoya:** Starting AI structure development.  
 - **Blockers:** None.
 
+**Team answers – Week 3 (Continue / Start / Stop):**
+- **Nicolás Ortiz**
+  - *Continue:* Follow the agreed AI feedback approach.
+  - *Start:* Define the structure of the feedback module.
+  - *Stop:* Revisiting decisions that the team has already agreed on.
+- **Thomas Bedoya**
+  - *Continue:* Coordinate development tasks with the team.
+  - *Start:* Test each AI component during development.
+  - *Stop:* Waiting until the end to validate functionality.
+- **Eder Ceballos**
+  - *Continue:* Develop the AI structure according to the project goals.
+  - *Start:* Plan how user data will be integrated into AI feedback.
+  - *Stop:* Developing components without defining their inputs and outputs.
+- **David Guerra**
+  - *Continue:* Apply the teacher's feedback to guide development.
+  - *Start:* Define clear milestones for AI implementation.
+  - *Stop:* Leaving integration requirements undefined.
+
 **Meeting 4 – 2026‑09‑23**  
 <img width="1100" height="639" alt="image" src="https://github.com/user-attachments/assets/418ecc42-478e-4f0d-b892-eb00b4e48863" />
 - **Nicolás Ortiz:** Completed AI feedback implementation.  
 - **Thomas Bedoya:** Refining AI frontend UI.  
 - **Blockers:** Making LLM consume user data for personalised feedback.
+
+**Team answers – Week 4 (Continue / Start / Stop):**
+- **Nicolás Ortiz**
+  - *Continue:* Improve the AI feedback functionality.
+  - *Start:* Test feedback personalization with different user data.
+  - *Stop:* Treating generic AI responses as fully personalized feedback.
+- **Thomas Bedoya**
+  - *Continue:* Refine the frontend UI for a better user experience.
+  - *Start:* Validate frontend integration with the AI service.
+  - *Stop:* Making UI changes without testing the complete workflow.
+- **Eder Ceballos**
+  - *Continue:* Maintain collaboration between frontend and backend development.
+  - *Start:* Verify that the LLM receives the correct user information.
+  - *Stop:* Testing AI responses without checking the input data.
+- **David Guerra**
+  - *Continue:* Focus on completing and improving the AI feedback feature.
+  - *Start:* Define data requirements for generating personalized feedback.
+  - *Stop:* Delaying integration testing until the end of development.
 
 **Product Owner Sync (2026‑09‑30)** – Discussed MVP scope, approved AI feedback direction, set demo date.
 
