@@ -191,8 +191,14 @@ Allowed values: `tipo` of an account = Ahorros, Corriente, Billetera Digital, Ta
 ### Logo
 <img width="2048" height="732" alt="image" src="https://github.com/user-attachments/assets/54eebca6-1405-4468-9de5-df4f6c622841" />
 
+**Explanation and justification of the logo:**  
+The logo presents the project name **FinancEZ**, a play on words that joins *Finance* with *EZ* ("easy"). It states the promise of the product in the name itself: managing personal money (accounts, transactions, subscriptions, savings goals) should be simple. The logo uses the brand palette below (blue as the dominant colour, with green and yellow as supporting colours) so that it matches the interface of the application, as the screenshots show. Blue conveys trust and stability, which are essential in a finance product; green is associated with growth and savings; yellow draws attention to key actions and alerts.
+
 ### Slogan
 **Organiza hoy, respira mañana** *(English: "Organise today, breathe tomorrow")*
+
+**Explanation and justification of the slogan:**  
+The slogan has two parts: *"Organiza hoy"* (the effort the user makes now: registering accounts, subscriptions and goals) and *"respira mañana"* (the benefit: less financial stress later). It summarises the value proposition of FinancEZ: keeping money organised today, with tools such as spending limits, savings-goal protection, upcoming-subscription alerts and AI feedback, gives the user peace of mind and control tomorrow. It is written in Spanish because the target users are Spanish-speaking, it is short and rhythmic so it is easy to remember, and its calm tone matches the soft, trustworthy look of the palette.
 
 ### Colour Palette
 | Role | Hex | Swatch |
