@@ -515,9 +515,6 @@ Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno a
 
 **Meeting 1 – 2026‑09‑02**  
 <img width="1082" height="647" alt="image" src="https://github.com/user-attachments/assets/b0aaf381-90a0-4ad6-b6cb-ab4b8c7c5159" />
-- **Nicolás Ortiz:** Worked on basic login session for functionality.  
-- **Thomas Bedoya:** Will fix bugs appearing on login page.  
-- **Blockers:** New bugs on login page; DB inconsistencies.
 
 **Team answers – Week 1 (Continue / Start / Stop):**
 - **Nicolás Ortiz**
@@ -539,9 +536,6 @@ Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno a
 
 **Meeting 2 – 2026‑09‑09**  
 <img width="1085" height="632" alt="image" src="https://github.com/user-attachments/assets/dcd25976-05e8-42b6-816a-1af55af30bda" />
-- **Nicolás Ortiz:** Login page completed.  
-- **Thomas Bedoya:** Deciding AI implementation approach (chatbot vs feedback).  
-- **Blockers:** Understanding DB inconsistencies.
 
 **Team answers – Week 2 (Continue / Start / Stop):**
 - **Nicolás Ortiz**
@@ -563,9 +557,6 @@ Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno a
 
 **Meeting 3 – 2026‑09‑16**  
 <img width="1083" height="635" alt="image" src="https://github.com/user-attachments/assets/fd179a4c-1d3e-441a-8548-d19854f875ea" />
-- **Nicolás Ortiz:** Agreed with teacher on AI feedback approach.  
-- **Thomas Bedoya:** Starting AI structure development.  
-- **Blockers:** None.
 
 **Team answers – Week 3 (Continue / Start / Stop):**
 - **Nicolás Ortiz**
@@ -587,9 +578,6 @@ Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno a
 
 **Meeting 4 – 2026‑09‑23**  
 <img width="1100" height="639" alt="image" src="https://github.com/user-attachments/assets/418ecc42-478e-4f0d-b892-eb00b4e48863" />
-- **Nicolás Ortiz:** Completed AI feedback implementation.  
-- **Thomas Bedoya:** Refining AI frontend UI.  
-- **Blockers:** Making LLM consume user data for personalised feedback.
 
 **Team answers – Week 4 (Continue / Start / Stop):**
 - **Nicolás Ortiz**
