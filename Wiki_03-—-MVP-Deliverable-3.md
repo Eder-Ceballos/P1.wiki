@@ -2,9 +2,12 @@
 
 ### 1.1 Deployment Diagram
 
-![Deployment diagram — FinancEZ MVP (Sprint 3)](docs/diagrams/deployment.svg)
+![Deployment diagram — FinancEZ MVP (Sprint 3)](https://raw.githubusercontent.com/wiki/Eder-Ceballos/P1/images/deployment.png)
 
-Editable source (draw.io): [`docs/diagrams/deployment.drawio`](docs/diagrams/deployment.drawio) · image: [`docs/diagrams/deployment.svg`](docs/diagrams/deployment.svg)
+Editable sources (draw.io): [deployment.drawio](https://github.com/Eder-Ceballos/P1/blob/feature/ia-implementation/docs/diagrams/deployment.drawio) · vector image: [deployment.svg](https://github.com/Eder-Ceballos/P1/blob/feature/ia-implementation/docs/diagrams/deployment.svg)
+
+**Diagram explanation:**  
+The diagram uses UML deployment notation: three-dimensional boxes are nodes or execution environments, note-shaped boxes are deployed artifacts, and the lines are communication paths labelled with their protocol. Reading it from left to right: (1) the **client machine** hosts a **web browser** that runs the **React SPA** artifact (marked *UPDATED* because it now includes the Feedback page); (2) the browser reaches the **Vite dev server** over HTTP on port 5173; (3) Vite forwards every `/api/*` request over HTTP to the **Django + DRF** execution environment on port 8000, which holds the three backend artifacts `app`, `transacciones` and the new `app.ia`; (4) Django reads and writes the **`db.sqlite3`** database through the Django ORM; (5) the **`generar_feedback_semanal` management command** (*NEW*) is a separate process on the same host that uses the ORM to read the data and calls the LLM directly; (6) both Django (`app.ia`) and the management command call the **external LLM provider** (*NEW*, dashed because it is outside our control) over HTTPS, either the Groq API or the OpenAI API. The legend at the bottom left summarises the changes of this sprint: yellow outline = new element, green outline = updated element.
 
 **Description:**  
 The system follows a **client-server architecture**. A React single-page application (SPA) runs in the user's browser and talks to a Django REST backend. During development the browser loads the SPA from the Vite dev server (port 5173), which proxies every `/api/*` request to Django (port 8000). Django persists the data in an SQLite file and, for the AI feedback feature, calls an external LLM provider (Groq by default, or OpenAI) over HTTPS.
@@ -37,9 +40,12 @@ The system follows a **client-server architecture**. A React single-page applica
 
 ### 1.2 Component Diagram
 
-![Component diagram — FinancEZ MVP (Sprint 3)](docs/diagrams/components.svg)
+![Component diagram — FinancEZ MVP (Sprint 3)](https://raw.githubusercontent.com/wiki/Eder-Ceballos/P1/images/components.png)
 
-Editable source (draw.io): [`docs/diagrams/components.drawio`](docs/diagrams/components.drawio) · image: [`docs/diagrams/components.svg`](docs/diagrams/components.svg)
+Editable sources (draw.io): [components.drawio](https://github.com/Eder-Ceballos/P1/blob/feature/ia-implementation/docs/diagrams/components.drawio) · vector image: [components.svg](https://github.com/Eder-Ceballos/P1/blob/feature/ia-implementation/docs/diagrams/components.svg)
+
+**Diagram explanation:**  
+The diagram uses UML component notation and is split into two packages. In the **frontend package** (top), `App.jsx` is the composition root and, through solid arrows ("renders / contains"), shows one component per feature: `Sidebar`, `UserSelection`, `AnalyticsDashboard`, `GoalsManager`, the new `Feedback` page, `SubscriptionsManager` and `AccountsManager`. `AccountsManager` in turn composes `TransactionForm`, `TransactionHistory`, `AccountDetailModal` and `TransferModal`; `Sidebar` uses `NotificationToast`, and `AccountDetailModal` uses `SubscriptionsManager` (dashed «use» arrows are code dependencies). All server calls go through `api.js`, which talks to the backend over REST/JSON (`/api/*`); those individual dependency edges are omitted to keep the picture readable, as the note states. In the **backend package** (bottom), `app` and `transacciones` depend on each other at model level, `core` includes both through its URL configuration, the new `app.ia` module uses both apps to build the financial context and reaches the external LLM provider over HTTPS, and the new `generar_feedback_semanal` command uses `app.ia`. The `db.sqlite3` database is accessed through the Django ORM. Yellow markers (*NEW*) and green markers (*UPDATED*) show what changed in this sprint.
 
 **Architectural Overview:**  
 The backend is a Django project (`core`) made of three Django apps: `app` (accounts, subscriptions, savings goals, `FeedbackIA` model), `transacciones` (transactions, reports, transfers, login/registration) and `app.ia` (AI feedback). Business rules live in service modules (`TransaccionService`, auto-debit processing, `FeedbackIAService`) and are exposed through DRF views. The `domain/` and `infra/` folders under `transacciones` are reserved for a future DDD layering (entities/repositories) and are intentionally empty in this sprint. The frontend is a React SPA organised by feature components; every component that talks to the server uses the shared Axios instance in `api.js`.
@@ -141,9 +147,12 @@ App.jsx (Router + Global State: usuario, cuentas, suscripciones)
 
 ### 1.3 Data Model (Relational Database Schema)
 
-![Relational data schema — FinancEZ MVP (Sprint 3)](docs/diagrams/data-model.svg)
+![Relational data schema — FinancEZ MVP (Sprint 3)](https://raw.githubusercontent.com/wiki/Eder-Ceballos/P1/images/data-model.png)
 
-Editable source (draw.io): [`docs/diagrams/data-model.drawio`](docs/diagrams/data-model.drawio) · image: [`docs/diagrams/data-model.svg`](docs/diagrams/data-model.svg)
+Editable sources (draw.io): [data-model.drawio](https://github.com/Eder-Ceballos/P1/blob/feature/ia-implementation/docs/diagrams/data-model.drawio) · vector image: [data-model.svg](https://github.com/Eder-Ceballos/P1/blob/feature/ia-implementation/docs/diagrams/data-model.svg)
+
+**Diagram explanation:**  
+The diagram is a relational schema (RDS) drawn with crow's-foot notation: each box is a table with its columns and types, *PK* marks primary keys, *FK* marks foreign keys, a double bar means "exactly one" and a crow's foot with a circle means "zero or many". The Django `auth_user` table is the root: every other table references it through `usuario_id`, so each user owns many accounts, subscriptions, savings goals, transactions and AI feedback rows. `app_cuentabancaria` (bank account) is the central business table: `app_suscripcion`, `app_metaahorro` and `transacciones_transaccion` each also reference it through `cuenta_id`, so a subscription, a goal or a transaction always belongs to one account. The new `app_feedbackia` table (outlined in yellow) stores the AI feedback per user and section, with a unique constraint on (`usuario_id`, `seccion`) so each of the six sections is overwritten on regeneration. Highlighted rows show the columns added in this sprint (`servicio_preset`, `tope_gasto_mensual`, yellow) and the updated one (`tipo` now accepts `transferencia`, green).
 
 **Current Tables (SQLite):**
 
@@ -183,7 +192,7 @@ Allowed values: `tipo` of an account = Ahorros, Corriente, Billetera Digital, Ta
 <img width="2048" height="732" alt="image" src="https://github.com/user-attachments/assets/54eebca6-1405-4468-9de5-df4f6c622841" />
 
 ### Slogan
-**Organiza hoy, respira mañana**
+**Organiza hoy, respira mañana** *(English: "Organise today, breathe tomorrow")*
 
 ### Colour Palette
 | Role | Hex | Swatch |
@@ -212,14 +221,30 @@ Allowed values: `tipo` of an account = Ahorros, Corriente, Billetera Digital, Ta
 
 ---
 
+## 3. Repository
+
+- **Repository:** https://github.com/Eder-Ceballos/P1 (development branch `feature/ia-implementation`).
+- **`requirements.txt`:** lists every Python library needed before running the backend (Django, Django REST Framework, python-dotenv, requests and their pinned dependencies). It was verified in a clean virtual environment (`pip install -r requirements.txt`, `manage.py check` and migrations run without errors).
+- **`README.md`:** explains how to run the program: virtual environment, `pip install -r requirements.txt`, the `.env` variables (`LLM_API_KEY`, `LLM_PROVIDER`, `LLM_MODEL`), `python manage.py migrate`, `python manage.py runserver`, `npm install` / `npm run dev` for the frontend, and the `generar_feedback_semanal` command with its parameters (`--usuario-id`, `--force`). It also documents the REST API, the data models and the frontend pages.
+- **Commits per team member:** every member has commits in the repository with descriptive messages (for example `feat:`, `fix:` and `docs:` prefixes): Thomas Bedoya, Eder Ceballos, Nicolás Ortiz and David Guerra. The full list is available in the repository history: https://github.com/Eder-Ceballos/P1/commits/feature/ia-implementation
+- **Continuous integration:** a GitHub Actions workflow (`.github/workflows/ci.yml`) runs `manage.py check`, the migration check and the frontend build on every push and pull request.
+
+---
+
+---
+
 ## 4. Usability & User Experience Acceptance Test
 
 ### 4.1 System Information
-- **System Name:** FinancEZ — Personal Finance Manager
+- **System Name:** FinancEZ — Personal Finance Manager (build tested: `FinancEZ_beta`)
 - **Version:** MVP v1.0
+- **Team:** RISTOQUIA
+- **Test date:** 2026-10-14
 
 ### 4.2 General Objective of the Test
 Evaluate how effectively, efficiently, and satisfactorily end users can interact with the system to accomplish core financial management tasks: account management, transaction recording, subscription tracking, savings goals, and AI-powered feedback consumption.
+
+**Objective of this test round:** verify that a user can register correctly, then associate a bank account with a balance, and then link that same account to a recurring subscription.
 
 ### 4.3 Scope of Evaluation
 
@@ -227,10 +252,12 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 1. **User Onboarding** — Login/Register via name-only flow
 2. **Dashboard / Accounts** — View, create, edit, delete bank accounts; see balances
 3. **Transactions** — Record income/expense; transfer between accounts; view history with filters
-4. **Subscriptions** — Create recurring subscriptions; auto-debit processing; upcoming payment alerts
+4. **Subscriptions** — Create recurring subscriptions linked to an account; auto-debit processing; upcoming payment alerts
 5. **Savings Goals** — Create goals; allocate/release funds; progress tracking
 6. **Analytics** — Financial report (income/expense/balance/transfers); recent transactions
 7. **AI Feedback** — View 6-section feedback; regenerate per-section or all; token stats
+
+*Modules exercised in this test round:* user registration and login, bank account creation with an initial balance, movement (transaction) recording including the account spending limit, subscription creation linked to an account, the subscription-due notification, and the AI Feedback page.
 
 **Out of Scope:**
 - Admin panel (Django admin)
@@ -243,13 +270,15 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 ### 4.4 Input and Output Criteria
 
 **Input Criteria (Prerequisites):**
-- Test accounts: 2+ pre-created users with varied data (accounts, transactions, subscriptions, goals)
+- Test accounts: new users registered by the participants during the session (an empty starting state), or pre-created users with varied data
 - Devices: Desktop browser (Chrome/Firefox latest)
-- Network: Local development (http://localhost:5173 → http://localhost:8000)
+- Network: Local development (http://localhost:5173 → http://localhost:8000). The project has not reached a deployed version yet, so the test was run locally on the beta build.
 - Backend running with `LLM_API_KEY` configured for AI feedback
 - Pre-seeded data script (or manual setup) for consistent starting state
 
 **Output Criteria (Success Thresholds):**
+The expected outcome is that every function shown works correctly when validated by the user.
+
 | Metric | Target |
 |--------|--------|
 | Task completion rate | ≥ 90% per task |
@@ -259,64 +288,114 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 | Likert satisfaction (1–5) | ≥ 4.0 average |
 
 ### 4.5 User Profile Definition
-- **Type:** End-user (personal finance manager)
-- **Age range:** 22–45
-- **Technical skills:** Basic to intermediate (comfortable with web apps, mobile banking)
-- **Experience with similar systems:** Used at least one finance app (YNAB, Mint, Fintonic, bank app)
+- **Type:** End-user / customer of the personal finance manager
+- **Age range:** approximately 16–30 years (target audience defined in the test design)
+- **Technical skills:** Basic to intermediate (comfortable with web apps, mobile banking); no prior knowledge of the system required
+- **Experience with similar systems:** Not required (having used a finance or bank app is helpful but not mandatory)
 - **Context of use:** Desktop, home/office environment, single session ~20–30 min
 
 ### 4.6 Success Metrics
-| Metric | Measurement |
-|--------|-------------|
-| Task completion rate | % of users finishing each task without help |
-| Time on task | Seconds from task start to success/error |
-| Error rate | Count of user errors (wrong input, navigation mistakes) |
-| SUS score | 10-item questionnaire, 1–5 scale → normalized 0–100 |
-| Likert satisfaction | 5-point scale per module + overall |
+| Metric | Measurement | Collected in this round |
+|--------|-------------|-------------------------|
+| Task completion rate | % of tasks (registration, account creation, movement registration, subscription association) completed correctly without assistance | Yes |
+| Time on task | Seconds from task start to success/error | No (not timed in this round) |
+| Error rate | Count of user errors and system errors found | Yes |
+| Attempts | Number of attempts needed to finish the task | Yes |
+| SUS score | 10-item questionnaire, 1–5 scale → normalized 0–100 | No (not applied in this round) |
+| Likert satisfaction | 5-point scale after each task or demonstrated feature | Yes |
 
 ### 4.7 Usability Indicators
 | Indicator | Evaluation Method |
 |-----------|-------------------|
 | Learnability | First-time task completion without instructions |
-| Efficiency | Time on task for repeat vs. first attempt |
-| Error prevention & recovery | Inline validation, confirm modals, undo via delete |
+| Efficiency | Number of attempts and (when timed) time on task |
+| Error prevention & recovery | Inline validation, error messages, confirm modals, undo via delete |
 | Memorability | Task completion after 10-min break / second session |
-| User satisfaction | SUS + Likert + qualitative observations |
+| User satisfaction | Likert 1–5 after each task + qualitative observations (SUS planned for the next round) |
 
 ### 4.8 Scales and Instruments
-- **System Usability Scale (SUS)** — 10 items, 5-point Likert
-- **Custom post-task questionnaire** — 5-point Likert per module (ease, clarity, usefulness)
-- **Observation checklist** — Evaluator marks: hesitation, backtracking, errors, verbal comments
-- **Think-aloud protocol** — User verbalizes thoughts during tasks
+- **Likert scale (1–5)** — satisfaction after each task or demonstrated feature (used)
+- **Task completion record** — result of each task (successful without help / not achieved), number of attempts and errors, filled in by the evaluator in a shared form (used)
+- **Observation notes** — evaluator records hesitation, backtracking, errors, comments and recommendations (used)
+- **Think-aloud protocol** — user verbalizes thoughts during tasks (used)
+- **System Usability Scale (SUS)** — 10 items, 5-point Likert (designed, not applied in this round)
+- **Custom post-task questionnaire** — 5-point Likert per module (ease, clarity, usefulness) (partially applied through the per-task Likert)
 
 ### 4.9 Test Procedure Description
-1. **Introduction (3 min)** — Explain purpose, assure no "wrong answers," start recording
-2. **Briefing & Consent (2 min)** — Sign consent, explain think-aloud
-3. **Task Execution (15–20 min)** — User performs 7 core tasks (one per module) in order:
-   - T1: Register/Login with name
-   - T2: Create a bank account with initial balance
-   - T3: Record an expense and an income
-   - T4: Create a subscription with next payment date
+1. **Introduction and briefing (≈5 min)** — Explain the purpose and the role of the user as a customer, assure there are no "wrong answers", explain think-aloud.
+2. **Explanation of tasks** — The evaluator presents the interface and the scenario, then gives the tasks one at a time:
+   - T1: Register / log in with a name (try to log in without registering; try to register two users with the same name)
+   - T2: Create a bank account with an initial balance
+   - T3: Record an expense and an income (including an expense above the account limit)
+   - T4: Create a subscription linked to the account, with its next payment date, and see the notification shown when a subscription is about to expire
    - T5: Create a savings goal and allocate funds
-   - T6: View analytics report
-   - T7: Open Feedback page, read General section, regenerate "Gastos" section
-4. **Observation & Data Collection** — Evaluator times each task, counts errors, notes behavior
-5. **Post-test Questionnaire (5 min)** — SUS + per-module Likert + open feedback
-6. **Debrief (2 min)** — Clarify observations, thank participant
+   - T6: View the analytics report
+   - T7: Open the Feedback page, read the General section, regenerate the "Gastos" section
+3. **Execution of tasks by the user** — The user performs the tasks on the system running locally.
+4. **Observation and data collection** — The evaluator records the result of each task, attempts, errors, behaviour and comments.
+5. **Post-test questionnaire / interview** — Likert 1–5 per task and open feedback; debrief and thanks to the participant.
 
 ### 4.10 Evaluator Role
-- Guide session per script
+- Guide the session following the script (define the user's role as a customer and the goal of the test)
 - Provide task instructions one at a time
-- Observe silently; only intervene if user is completely stuck (>2 min)
-- Record: task start/end time, errors, clicks, verbalizations
-- Do **not** hint, correct, or explain UI during tasks
+- Observe user behaviour silently; intervene only if the user is clearly lost
+- Record metrics and incidents: result, attempts, errors, verbalizations
+- Do **not** hint, correct, or explain the UI during tasks
 
 ### 4.11 Instructions for the User
-> "Perform each task as you would in real life. Think aloud — say what you're looking for, what you expect, any confusion. There are no right or wrong answers; we're testing the system, not you."
+> "Perform each task as you would in real life. Think aloud — say what you're looking for, what you expect, any confusion. Report any confusion or difficulty. There are no right or wrong answers; we're testing the system, not you."
 
 ### 4.12 Test Execution Results (Minimum Two Users)
 
-#### User 1 – Isabela Ortiz
+Both sessions were run on 2026-10-14 by the evaluator David Guerra, locally on the `FinancEZ_beta` build, because the project has not reached a deployed version yet. Times per task and SUS were not collected in this round.
+
+#### User 1 – Daniel Giraldo Moreno
+- **Profile:** University student, end user of the system (customer role).
+- **Session:** 2026-10-14, 11:40.
+- **Tasks performed:**
+  1. **Registration / login (T1).** The login/registration screen was shown. The user tried to log in without registering and verified that login does not happen when no user has been created, and verified that two users cannot be created with the same name.
+  2. **Subscription creation (T4).** The user filled in the subscription form, but after submitting nothing happened and the page kept loading. After reloading the page the problem disappeared, but many copies of the same subscription had been created. The team identified the cause as a **proxy error** between the frontend and the backend.
+- **Metrics collected:**
+
+| Task | Result | Attempts | Errors | Likert (1–5) |
+| :--- | :--- | :---: | :---: | :---: |
+| Registration / login | Successful, without help | 1 | 0 | 5 |
+| Subscription creation | Not scored in the form; blocking defect observed (form stuck, duplicate records) | — | — | — |
+
+- **Completion rate:** 1 of 1 scored task (100 %).
+- **Usability score:** Likert 5 (registration / login). SUS not applied.
+- **Questions asked by the user:** none about the login process.
+- **Observations and issues:** The user went through the login process without any problem. In the subscription flow the form did not respond (infinite loading) and created duplicated subscriptions. The user recommended making the **error message clearer**; in this case, it should explain that the amount is greater than the value assigned to the account.
+
+---
+
+#### User 2 – Miguel Colorado Castaño
+- **Profile:** University student, end user of the system (customer role).
+- **Session:** 2026-10-14, 11:45.
+- **Tasks performed:**
+  1. **Registration (T1).** The user was created successfully.
+  2. **Feedback page (T7).** The user opened the Feedback section and clicked **"Generate Now"**. After 20 seconds nothing happened because there was no data (no registered accounts or movements) for the feedback to work with. Task **not achieved**.
+  3. **Exploration of accounts and subscriptions (T2, T4).** The user navigated through all the pages and verified that there were no registered accounts in any tab. When trying to register a subscription, the user realised that an account was needed first. The user then created an account successfully and tested whether an expense could exceed the account limit; the system returned a transaction error because the amount was greater than the value assigned to the account.
+- **Metrics collected:**
+
+| Task | Result | Attempts | Errors | Likert (1–5) |
+| :--- | :--- | :---: | :---: | :---: |
+| Registration | Successful (user created) | — | — | — |
+| Feedback ("Generate Now") | Not achieved | 2 | 1 | 4 |
+| Account creation | Successful | — | — | — |
+| Expense above account limit | Blocked by the system with a transaction error (expected rule, unclear message) | — | — | — |
+
+- **Completion rate:** 0 of 1 scored task (0 %); the other tasks were observed but not scored in the form.
+- **Usability score:** Likert 4 (Feedback). SUS not applied.
+- **Observations and issues:** The user has to create an account before linking subscriptions, and the application gives no hint about it. The Feedback section gives no response when there is nothing to analyse. The error shown when an expense exceeds the account value is not explanatory. Recommendation from the user: **add a message informing that the account must be created first**.
+
+#### Test design record (shared form)
+The test design was registered on 2026-10-14 (10:36) by the team. Summary: *objective* — the user registers, associates an account with a balance and then associates that account with a subscription; *scope* — bank account and movement management, user login/registration and recurring subscriptions; *input criteria* — the deployed system (not available yet, so the test ran locally); *output criteria* — all indicated functions are shown and validated as working; *user type* — customer, with basic or medium technology experience, aged roughly 16–30, no previous knowledge needed; *metrics* — success rate per functionality, percentage of tasks completed without assistance (registration, account creation, movement registration, subscription association) and Likert 1–5 after each task; *procedure* — show the interface, register a user, add a new account with its balance, associate it with a subscription and show the notification the app gives when a subscription is about to expire; *evaluator* — may intervene if the user is lost; *user role* — customer, with the goal described above.
+
+<details>
+<summary><strong>Earlier pilot sessions (kept for reference — not included in the analysis below)</strong></summary>
+
+##### Pilot participant 1 – Isabela Ortiz
 - **Profile:** 28 years, software engineer, daily user of banking apps, high tech comfort.
 - **Tasks performed:** T1–T7 all completed.
 - **Metrics:**
@@ -337,7 +416,7 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 
 ---
 
-#### User 2 – Jose Alejandro Pulgarin
+##### Pilot participant 2 – Jose Alejandro Pulgarin
 - **Profile:** 31 years, product manager, moderate tech comfort, uses Mint weekly.
 - **Tasks performed:** T1–T7 all completed.
 - **Metrics:**
@@ -358,7 +437,7 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 
 ---
 
-### 4.13 Results Analysis
+**Previous analysis (pilot sessions):**
 - **Usability issues observed (from the tables above):**  
   1. Amount input format: Nicolás made one error on T3 (wrong amount format) and noted the amount input mask was confusing; Thomas had no error on this task.  
   2. Date picker: Thomas made one error on T5 (date format) and reported a locale issue (the picker shows MM/DD/YYYY while he expected DD/MM/YYYY); Nicolás had no date errors.  
@@ -369,7 +448,7 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 - **Critical pain points:** Input format of amounts, date locale, and missing inline guidance on goals.
 - **Limitation:** The test was run with only two participants, so these results are indicative and not statistically representative.
 
-### 4.14 Conclusions and Improvement Opportunities
+**Previous conclusions (pilot sessions):**
 - Against the thresholds defined in 4.4, the system **meets** them for the two participants tested: completion 100 % (≥ 90 %), SUS 82.5 and 77.5 (≥ 68), Likert averages 4.28 and 4.00 (≥ 4.0), at most 1 error per task and every task within the 2-min / 5-min limits.
 - **Key improvements for next sprint:**
   1. Redesign the amount input with a clear placeholder and automatic currency formatting to prevent regional decimal confusion.
@@ -377,6 +456,35 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
   3. Add a contextual tooltip or inline wizard guidance on the goals allocation screen to smooth out multi-step flows.
   4. Make the account type selector more explicit with distinct iconography and descriptive labels.
   5. Conduct a follow-up validation test with a broader participant group after implementing these fixes to verify stability in SUS and reduction of task friction.
+
+</details>
+
+### 4.13 Results Analysis
+
+Comparison of the two sessions registered on 2026-10-14 (Daniel Giraldo Moreno and Miguel Colorado Castaño):
+
+- **Common usability issues:**
+  1. **Unclear or missing error feedback.** Both users ran into an error related to an amount greater than the value assigned to the account, and both asked for a clearer message. In Daniel's session the subscription form simply stayed in a loading state without any message.
+  2. **No guidance when the system cannot continue.** Miguel's Feedback request produced no response for 20 seconds, and the Subscriptions page gives no hint that an account must exist first.
+  3. **Missing-data states.** Both problems appear when the user starts without data or when a request fails.
+- **Differences in performance:** Daniel completed registration/login on the first attempt, without help and with no errors (Likert 5). Miguel did not achieve the Feedback task (2 attempts, 1 error, Likert 4). Daniel's blocking problem was technical (proxy error that left the form loading and created duplicates), while Miguel's problems were about empty states and missing guidance.
+- **Strengths of the system:** The registration/login screen is clear (no questions asked, no help needed); the system correctly rejects login without a registered user and duplicated user names; account creation worked; the spending limit rule is enforced (the expense above the account value was blocked); both users gave satisfaction scores of 4 or 5.
+- **Critical pain points:** (1) subscription form that does not respond and creates duplicated records; (2) Feedback page that gives no response and no message when there is no data; (3) error messages that do not explain the cause; (4) no indication that an account must be created before a subscription.
+- **Limitations:** Only two participants were tested, both locally on the beta build; times per task and SUS were not measured, and several tasks were observed but not scored. The results are indicative and not statistically representative.
+
+### 4.14 Conclusions and Improvement Opportunities
+
+- **Does the system meet usability expectations?** Partially. Against the thresholds of 4.4: Likert satisfaction **met** (scores 5 and 4, average 4.5); error rate ≤ 1 per task **met** (0 and 1 in the scored tasks); task completion ≥ 90 % **not met** (1 of 2 scored tasks, 50 %); time on task and SUS **not evaluated** in this round. The core registration/login flow works well, but the subscription and Feedback flows still have defects.
+- **Prioritized recommendations for the next iteration:**
+
+| Priority | Recommendation | Reason |
+|----------|----------------|--------|
+| High | Fix the proxy/request error in the subscription form; show a timeout or error message; disable the submit button while the request is in flight so duplicates cannot be created | Blocking defect with data duplication (Daniel) |
+| High | Show an explicit loading/error state on the Feedback page and an explanatory message when there is no data to analyse ("create an account and register movements first") | Task not achieved (Miguel) |
+| High | Replace generic errors with a clear message when an expense exceeds the account limit/balance, stating the amount and the limit | Requested by both users |
+| Medium | On the Subscriptions page, when the user has no accounts, show a message with a button to create one first | Prerequisite not obvious (Miguel) |
+| Medium | Run the next test on a deployed build, with timing per task, the SUS questionnaire and more participants (at least five), to verify the fixes | Metrics missing in this round and small sample |
+| Low | Keep the improvement ideas from the pilot sessions (amount input format, date locale, goals allocation guidance, account-type selector) in the backlog | Reported in the earlier sessions |
 
 ---
 
@@ -465,4 +573,4 @@ Evaluate how effectively, efficiently, and satisfactorily end users can interact
 
 ---
 
-*End of Wiki_03 — MVP Deliverable 3 (updated as wiki_030.md)*
+*End of Wiki_03 — MVP Deliverable 3*
